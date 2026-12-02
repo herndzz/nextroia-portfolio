@@ -1,281 +1,189 @@
-import {
-  Cable,
-  Code2,
-  Container,
-  Cpu,
-  Database,
-  GitBranch,
-  HardDrive,
-  Instagram,
-  Mail,
-  Network,
-  PlayCircle,
-  Server,
-  TerminalSquare,
-  Workflow,
-  Wrench,
-} from "lucide-react";
+import Image from "next/image";
+import { Instagram, Mail, Network, ServerCog, Wrench } from "lucide-react";
+import HomeSlider from "./components/HomeSlider";
+import CopyEmailButton from "./components/CopyEmailButton";
+import InstagramEmbeds from "./components/InstagramEmbeds";
+import { services } from "./lib/services";
 
-const stackItems = [
-  { name: "Node.js", icon: Server },
-  { name: "Python", icon: Code2 },
-  { name: "React.js", icon: Cpu },
-  { name: "PostgreSQL", icon: Database },
-  { name: "Docker", icon: Container },
-  { name: "n8n/Automação", icon: Workflow },
-  { name: "Git", icon: GitBranch },
-  { name: "Bash/CLI", icon: TerminalSquare },
-];
-
-const serviceGroups = [
+const serviceHighlights = [
   {
-    title: "Infraestrutura e Redes",
-    icon: Network,
+    title: "Suporte técnico e manutenção",
     description:
-      "Configuração de roteadores, cabeamento estruturado, organização de racks e aplicação de protocolos de rede.",
-    points: ["Roteadores e links", "Estrutura física", "Padronização técnica"],
+      "Atendimento preventivo e corretivo para manter estações, sistemas e rede com alta disponibilidade.",
+    points: ["Suporte técnico recorrente", "Manutenção preventiva", "Corretivas por prioridade"],
+    Icon: Network,
   },
   {
-    title: "Montagem e Manutenção",
-    icon: Wrench,
+    title: "Hardware e diagnósticos",
     description:
-      "Limpeza preventiva, upgrades, troca de peças e montagem completa de setups básicos a computadores gamers.",
-    points: ["Manutenção preventiva", "Upgrade inteligente", "Montagem personalizada"],
+      "Montagem de PCs, upgrades, limpeza, formatação e análise técnica para ganho de desempenho e estabilidade.",
+    points: ["Montagem e upgrades", "Limpeza e formatação", "Diagnósticos técnicos"],
+    Icon: Wrench,
   },
   {
-    title: "Sistemas e Formatação",
-    icon: HardDrive,
+    title: "Redes e conectividade",
     description:
-      "Instalação de sistemas operacionais, backup seguro de dados e configuração de pacotes de softwares essenciais.",
-    points: ["SO otimizado", "Backup seguro", "Pacotes essenciais"],
-  },
-  {
-    title: "Automação e Desenvolvimento",
-    icon: Cable,
-    description:
-      "Criação de APIs, fluxos no n8n e otimização de processos operacionais para elevar produtividade e escala.",
-    points: ["APIs sob medida", "Fluxos n8n", "Processos eficientes"],
+      "Cabeamento estruturado, organização de racks, Wi-Fi e conectividade para ambientes de escritório e operação.",
+    points: ["Cabeamento estruturado", "Organização de racks", "Wi-Fi e conectividade"],
+    Icon: ServerCog,
   },
 ];
 
-const badges = [
-  "Troubleshooting Avançado",
-  "Lógica de Programação",
-  "Infraestrutura de Redes",
-];
-
-const certifications = ["CCNA - Introduction to Networks (Cisco)", "Relational Database (FreeCodeCamp)", "Engenharia de Dados (Data Science Academy) ", "Téc. Informática (Centro Educacional de Manhuaçu)"];
+const instagramUrl = process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "https://instagram.com/nextroia";
+const taplinkUrl = "https://taplink.cc/nextroia";
 
 export default function Page() {
-  const structuredData = {
+  const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://nextroia.com/#organization",
-        name: "NEXTROIA",
-        url: "https://nextroia.com",
-        email: "nextroia@outlook.com",
-        sameAs: ["https://instagram.com/nextroia", "https://www.youtube.com/@herndz_exe/videos"],
-        logo: "https://nextroia.com/icon.svg",
+    "@type": "LocalBusiness",
+    name: "NEXTROIA",
+    description:
+      "Serviços de TI, suporte técnico, hardware, redes, sites estáticos e automações para empresas e escritórios.",
+    url: "https://nextroia.com",
+    email: "nextroia@outlook.com",
+    areaServed: ["Brasil"],
+    makesOffer: services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.title,
+        description: service.shortDescription,
       },
-      {
-        "@type": "ProfessionalService",
-        "@id": "https://nextroia.com/#service",
-        name: "NEXTROIA Infraestrutura e Automacao",
-        description:
-          "Servicos de infraestrutura de redes, manutencao de computadores, formatacao de sistemas, desenvolvimento e automacao de processos.",
-        areaServed: "Brasil",
-        provider: {
-          "@id": "https://nextroia.com/#organization",
-        },
-        serviceType: [
-          "Infraestrutura e Redes",
-          "Montagem e Manutencao",
-          "Sistemas e Formatacao",
-          "Automacao e Desenvolvimento",
-        ],
-        contactPoint: [
-          {
-            "@type": "ContactPoint",
-            contactType: "customer support",
-            email: "nextroia@outlook.com",
-            availableLanguage: ["Portuguese"],
-          },
-        ],
-      },
-    ],
+    })),
   };
 
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-blue-500/40">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+    <main className="min-h-screen bg-[#181A1D] text-[#F2F4F7] selection:bg-[#1E88E5]/35">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
 
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl" />
-        <div className="absolute right-0 top-1/3 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" />
-        <div className="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl" />
-      </div>
-
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950/50 backdrop-blur-xl">
-        <nav className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <a href="#top" className="group inline-flex items-center gap-2">
-            <Network className="h-5 w-5 text-blue-400 transition-transform duration-300 group-hover:scale-110" />
-            <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-lg font-semibold tracking-wider text-transparent">
-              NEXTROIA
-            </span>
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#181A1D]/90 backdrop-blur">
+        <nav className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <a href="#top" className="inline-flex items-center gap-3">
+            <Image
+              src="/images/nextroia-logo.png"
+              alt="Logo da Nextroia"
+              width={156}
+              height={42}
+              className="h-9 w-auto object-contain"
+              priority
+            />
           </a>
 
-          <ul className="hidden items-center gap-6 text-sm text-slate-300 md:flex">
+          <ul className="hidden items-center gap-6 text-sm text-[#9AA4B2] md:flex">
             <li>
-              <a href="#sobre" className="transition-all duration-300 hover:text-blue-400">
-                Sobre
-              </a>
-            </li>
-            <li>
-              <a href="#servicos" className="transition-all duration-300 hover:text-blue-400">
+              <a href="#servicos" className="transition hover:text-[#F2F4F7]">
                 Serviços
               </a>
             </li>
             <li>
-              <a href="#stack" className="transition-all duration-300 hover:text-blue-400">
-                Stack
+              <a href="#projetos" className="transition hover:text-[#F2F4F7]">
+                Projetos
               </a>
             </li>
             <li>
-              <a href="#contato" className="transition-all duration-300 hover:text-blue-400">
+              <a href="#curso" className="transition hover:text-[#F2F4F7]">
+                Curso
+              </a>
+            </li>
+            <li>
+              <a href="#sobre" className="transition hover:text-[#F2F4F7]">
+                Sobre
+              </a>
+            </li>
+            <li>
+              <a href="#contato" className="transition hover:text-[#F2F4F7]">
                 Contato
               </a>
             </li>
           </ul>
 
-          <a
-            href="mailto:nextroia@outlook.com"
-            className="inline-flex items-center gap-2 rounded-full border border-blue-400/40 bg-blue-500/10 px-3 py-1.5 text-xs font-medium text-blue-300 transition-all duration-300 hover:scale-105 hover:border-blue-300 hover:bg-blue-500/20 sm:text-sm"
-          >
-            <Mail className="h-4 w-4" />
-            Contato
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href={taplinkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Taplink da Nextroia"
+              className="inline-flex items-center rounded-lg border border-[#1E88E5] bg-[#1E88E5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2C95EA]"
+            >
+              Acessar Taplink
+            </a>
+            <a
+              href="mailto:nextroia@outlook.com"
+              className="hidden items-center gap-2 rounded-lg border border-[#1E88E5] bg-[#1E88E5]/15 px-3 py-2 text-sm font-medium text-[#F2F4F7] transition hover:border-[#3B9DF2] hover:bg-[#3B9DF2]/20 sm:inline-flex"
+            >
+              <Mail className="h-4 w-4" />
+              nextroia@outlook.com
+            </a>
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram da Nextroia"
+              className="inline-flex items-center justify-center rounded-lg border border-white/15 bg-[#181A1D] p-2 text-[#F2F4F7] transition hover:border-[#1E88E5]"
+            >
+              <Instagram className="h-4 w-4" />
+            </a>
+          </div>
         </nav>
       </header>
 
-      <section id="top" className="relative mx-auto flex w-full max-w-7xl flex-col px-4 pb-16 pt-28 sm:px-6 lg:px-8 lg:pt-36">
-        <div className="max-w-3xl">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-300">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-            Sistemas online e monitorados
-          </div>
+      <section id="top" className="mx-auto w-full max-w-6xl px-4 pb-8 pt-8 sm:px-6 lg:px-8 lg:pt-10">
+        <HomeSlider />
+      </section>
 
-          <h1 className="text-balance text-3xl font-bold leading-tight text-slate-100 sm:text-4xl lg:text-5xl">
-            Soluções Avançadas em Tecnologia e Infraestrutura
-          </h1>
-
-          <p className="mt-5 max-w-2xl text-pretty text-sm leading-relaxed text-slate-300 sm:text-base">
-            Do suporte técnico especializado à automação de processos. Conectando e otimizando o seu negócio.
+      <section className="mx-auto w-full max-w-6xl px-4 pb-2 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-[#1E88E5]/35 bg-[#1E88E5]/10 p-5 sm:p-6">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#9CCEFF]">Links</p>
+          <h2 className="mt-2 text-xl font-bold sm:text-2xl">Tudo em um só lugar: Taplink da Nextroia</h2>
+          <p className="mt-2 max-w-3xl text-sm text-[#9AA4B2] sm:text-base">
+            Acesse contatos, redes e conteúdos rápidos no formato Linktree.
           </p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-4 flex flex-wrap gap-3">
             <a
-              href="mailto:nextroia@outlook.com"
-              className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-blue-500 to-cyan-400 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-blue-500/30 transition-all duration-300 hover:scale-105 hover:shadow-blue-400/40"
-            >
-              Solicitar Orçamento
-            </a>
-            <a
-              href="https://www.youtube.com/@herndz_exe/videos"
+              href={taplinkUrl}
               target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/60 px-5 py-3 text-sm font-medium text-slate-200 transition-all duration-300 hover:scale-105 hover:border-blue-400/60 hover:text-blue-300"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-lg bg-[#1E88E5] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2C95EA]"
             >
-              <PlayCircle className="h-4 w-4" />
-              Assista no YouTube
+              Abrir Taplink
+            </a>
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-lg border border-white/15 bg-[#181A1D] px-4 py-2.5 text-sm font-medium text-[#F2F4F7] transition hover:border-[#1E88E5]"
+            >
+              Ver Instagram
             </a>
           </div>
         </div>
       </section>
 
-      <section id="sobre" className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md sm:p-8">
-          <h2 className="text-2xl font-semibold text-slate-100">Sobre Mim - Hernandes Vinícius</h2>
-          <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-            Estudante de Sistemas de Informação na UEMG e técnico com mentalidade de "cabeça de dono". Uno a
-            experiência crítica em troubleshooting de provedor de internet com o desenvolvimento de software. Meu
-            foco é entregar estabilidade, segurança e eficiência, seja formatando o seu computador ou automatizando os
-            processos da sua empresa.
-          </p>
+      <section id="servicos" className="mx-auto mt-8 w-full max-w-6xl rounded-3xl border border-white/10 bg-gradient-to-br from-[#1F2329]/70 to-[#1B1E23]/65 px-4 py-10 sm:px-6 lg:px-8">
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Serviços de TI, Redes e Hardware</h1>
+        <p className="mt-4 max-w-4xl text-sm leading-relaxed text-[#9AA4B2] sm:text-base">
+          Foco principal em empresas e escritórios, com atendimento simples e acessível também para clientes finais.
+          Atuação objetiva para manter operações estáveis, reduzir paradas e acelerar entregas técnicas.
+        </p>
 
-          <div className="mt-6 flex flex-wrap gap-3">
-            {badges.map((badge) => (
-              <span
-                key={badge}
-                className="rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-2 text-xs font-medium text-blue-300 transition-all duration-300 hover:scale-105 hover:border-blue-300/60"
-              >
-                {badge}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="stack" className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md sm:p-8">
-            <h2 className="text-2xl font-semibold text-slate-100">Stack e Certificações</h2>
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-              {stackItems.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.name}
-                    className="group rounded-xl border border-slate-700/80 bg-slate-900/60 p-4 transition-all duration-300 hover:scale-105 hover:border-blue-400/60"
-                  >
-                    <Icon className="h-5 w-5 text-blue-400 transition-transform duration-300 group-hover:rotate-3" />
-                    <p className="mt-3 text-sm text-slate-200">{item.name}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <aside className="rounded-2xl border border-emerald-400/20 bg-emerald-500/10 p-6 backdrop-blur-md sm:p-8">
-            <h3 className="text-lg font-semibold text-emerald-200">Certificados</h3>
-            <div className="mt-5 space-y-3">
-              {certifications.map((cert) => (
-                <div
-                  key={cert}
-                  className="rounded-xl border border-emerald-300/30 bg-slate-950/40 px-4 py-3 text-sm font-medium text-emerald-100 transition-all duration-300 hover:scale-[1.02]"
-                >
-                  {cert}
-                </div>
-              ))}
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <section id="servicos" className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <h2 className="text-2xl font-semibold text-slate-100">Nossos Serviços</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {serviceGroups.map((service) => {
-            const Icon = service.icon;
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {serviceHighlights.map((service) => {
+            const Icon = service.Icon;
             return (
               <article
                 key={service.title}
-                className="group rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md transition-all duration-300 hover:scale-[1.01] hover:border-blue-400/40"
+                className="rounded-2xl border border-white/10 bg-[#22262C] p-5 transition hover:border-[#1E88E5]/60"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="text-lg font-semibold text-slate-100">{service.title}</h3>
-                  <Icon className="h-5 w-5 text-blue-400 transition-transform duration-300 group-hover:-translate-y-0.5" />
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-lg font-semibold">{service.title}</h3>
+                  <Icon className="h-5 w-5 text-[#1E88E5]" />
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300">{service.description}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[#9AA4B2]">{service.description}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {service.points.map((point) => (
                     <span
                       key={point}
-                      className="rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1 text-xs text-slate-300"
+                      className="rounded-full border border-white/10 bg-[#181A1D] px-3 py-1 text-xs text-[#9AA4B2]"
                     >
                       {point}
                     </span>
@@ -287,54 +195,192 @@ export default function Page() {
         </div>
       </section>
 
-      <footer id="contato" className="mx-auto w-full max-w-7xl px-4 pb-20 pt-12 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-blue-400/20 bg-gradient-to-br from-blue-500/10 via-slate-900 to-cyan-500/10 p-6 backdrop-blur-md sm:p-8">
-          <h2 className="text-2xl font-semibold text-slate-100">Pronto para otimizar sua tecnologia? Fale conosco.</h2>
-          <div className="mt-5 flex flex-wrap gap-3 text-sm text-slate-200">
+      <section id="projetos" className="mx-auto mt-8 w-full max-w-6xl rounded-3xl border border-white/10 bg-gradient-to-br from-[#20252C]/70 to-[#1A1D22]/65 px-4 py-10 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-white/10 bg-[#22262C]/90 p-6 sm:p-8">
+          <h2 className="text-2xl font-bold sm:text-3xl">Sites, Soluções e GitHub</h2>
+          <p className="mt-4 max-w-4xl text-sm leading-relaxed text-[#9AA4B2] sm:text-base">
+            Priorizamos sites estáticos e soluções em TI sob demanda, seguidos por automações de processos e
+            integrações com APIs. Entregas objetivas para operações reais com stacks como Node.js, Python, React.js,
+            PostgreSQL, Docker, n8n, Git/GitHub, Linux e MikroTik quando pertinente.
+          </p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <article className="rounded-xl border border-white/10 bg-[#181A1D] p-4">
+              <h3 className="text-sm font-semibold text-[#F2F4F7] sm:text-base">O que já foi construído</h3>
+              <p className="mt-2 text-sm text-[#9AA4B2]">
+                Sites estáticos responsivos, páginas de captação, melhorias de performance, ajustes de UX e
+                manutenção técnica contínua.
+              </p>
+            </article>
+            <article className="rounded-xl border border-white/10 bg-[#181A1D] p-4">
+              <h3 className="text-sm font-semibold text-[#F2F4F7] sm:text-base">Soluções sob demanda</h3>
+              <p className="mt-2 text-sm text-[#9AA4B2]">
+                Automações internas, padronização de fluxos, integrações com APIs e suporte para reduzir tarefas
+                repetitivas no dia a dia.
+              </p>
+            </article>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href="https://github.com/herndzz"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg border border-[#1E88E5] bg-[#1E88E5]/15 px-4 py-2 text-sm font-medium transition hover:border-[#3B9DF2] hover:bg-[#3B9DF2]/20"
+            >
+              Ver projetos no GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="instagram" className="mx-auto mt-8 w-full max-w-6xl rounded-3xl border border-white/10 bg-gradient-to-br from-[#21262D]/70 to-[#1B1F25]/65 px-4 py-10 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-white/10 bg-[#22262C]/90 p-6 sm:p-8">
+          <h2 className="text-2xl font-bold sm:text-3xl">Posts do Instagram</h2>
+          <p className="mt-4 max-w-4xl text-sm leading-relaxed text-[#9AA4B2] sm:text-base">
+            Conteúdos recentes da Nextroia para acompanhar dicas, serviços e atualizações.
+          </p>
+          <InstagramEmbeds />
+        </div>
+      </section>
+
+      <section id="curso" className="mx-auto mt-8 w-full max-w-6xl rounded-3xl border border-white/10 bg-gradient-to-br from-[#1F242A]/70 to-[#1B1F24]/65 px-4 py-10 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-white/10 bg-[#22262C]/90 p-6 sm:p-8">
+          <h2 className="text-2xl font-bold sm:text-3xl">Curso Udemy</h2>
+          <p className="mt-4 max-w-4xl text-sm leading-relaxed text-[#9AA4B2] sm:text-base">
+            Destaque para o curso <strong>Informática para Rotinas Administrativas e Aperfeiçoamento</strong> com
+            aplicação prática em planilhas, ferramentas em nuvem, Canva, IA e segurança no dia a dia.
+          </p>
+          <a
+            href="https://www.udemy.com/course/informatica-para-rotinas-administrativas-e-aperfeicoamento/?referralCode=FD3C62555D002F9BAEF2"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex rounded-lg bg-[#1E88E5] px-4 py-2 text-sm font-semibold text-[#F2F4F7] transition hover:bg-[#3B9DF2]"
+          >
+            Acessar curso na Udemy
+          </a>
+        </div>
+      </section>
+
+      <section id="sobre" className="mx-auto mt-8 w-full max-w-6xl rounded-3xl border border-white/10 bg-gradient-to-br from-[#20252C]/70 to-[#1C2026]/65 px-4 py-10 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-white/10 bg-[#22262C]/90 p-6 sm:p-8">
+          <h2 className="text-2xl font-bold sm:text-3xl">Sobre Mim</h2>
+          <div className="mt-6 grid gap-4 lg:grid-cols-3">
+            <article className="rounded-xl border border-white/10 bg-[#181A1D] p-4">
+              <h3 className="text-base font-semibold">Experiência</h3>
+              <ul className="mt-3 space-y-3 text-sm text-[#9AA4B2]">
+                <li>
+                  <p className="font-medium text-[#F2F4F7]">2025 - Atual</p>
+                  <p>Suporte Técnico N2</p>
+                </li>
+                <li>
+                  <p className="font-medium text-[#F2F4F7]">2022 - Atual</p>
+                  <p>
+                    Técnico em Informática e Fundador da Nextroia.
+                  </p>
+                </li>
+                <li>
+                  <p className="font-medium text-[#F2F4F7]">2025 (abr-jul)</p>
+                  <p>Monitoria na Disciplina de Algoritmos (UEMG).</p>
+                </li>
+              </ul>
+            </article>
+
+            <article className="rounded-xl border border-white/10 bg-[#181A1D] p-4">
+              <h3 className="text-base font-semibold">Formação</h3>
+              <ul className="mt-3 space-y-3 text-sm text-[#9AA4B2]">
+                <li>
+                  <p className="font-medium text-[#F2F4F7]">2024 - 2027</p>
+                  <p>
+                    Bacharelado em Sistemas de Informação - Universidade do Estado de Minas Gerais (UEMG) | 2024 -
+                    2027.
+                  </p>
+                </li>
+                <li>
+                  <p className="font-medium text-[#F2F4F7]">Concluído em dez/2023</p>
+                  <p>Técnico em Informática - Centro Educacional de Manhuaçu | Concluído em dez/2023.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article className="rounded-xl border border-white/10 bg-[#181A1D] p-4">
+              <h3 className="text-base font-semibold">Certificados</h3>
+              <ul className="mt-3 space-y-2 text-sm text-[#9AA4B2]">
+                <li>AWS Cloud Practitioner (DataCamp)</li>
+                <li>BCOP - Boas Práticas Operacionais para Sistemas Autônomos (NIC.br / Ceptro.br)</li>
+                <li>CCNA: Introduction to Networks (Cisco Networking Academy)</li>
+                <li>Network Defense (Cisco Networking Academy)</li>
+                <li>Bancos de Dados Relacionais (freeCodeCamp)</li>
+                <li>Fundamentos de Engenharia de Dados (Data Science Academy)</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato" className="mx-auto mt-8 w-full max-w-6xl rounded-3xl border border-white/10 bg-gradient-to-br from-[#21262D]/70 to-[#1C2026]/65 px-4 py-10 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-white/10 bg-[#22262C]/90 p-6 sm:p-8">
+          <h2 className="text-2xl font-bold sm:text-3xl">Contato por E-mail</h2>
+          <p className="mt-3 text-sm text-[#9AA4B2] sm:text-base">
+            Canal direto para propostas, suporte e novos projetos.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
               href="mailto:nextroia@outlook.com"
-              className="rounded-lg border border-slate-700 bg-slate-900/60 px-4 py-2 transition-all duration-300 hover:scale-105 hover:border-blue-400/60 hover:text-blue-300"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#1E88E5] bg-[#1E88E5]/15 px-4 py-2 text-sm font-medium text-[#F2F4F7] transition hover:border-[#3B9DF2] hover:bg-[#3B9DF2]/20"
             >
-              E-mail: nextroia@outlook.com
+              <Mail className="h-4 w-4" />
+              nextroia@outlook.com
             </a>
             <a
-              href="https://instagram.com/nextroia"
+              href={taplinkUrl}
               target="_blank"
-              rel="noreferrer"
-              className="rounded-lg border border-slate-700 bg-slate-900/60 px-4 py-2 transition-all duration-300 hover:scale-105 hover:border-blue-400/60 hover:text-blue-300"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-lg bg-[#1E88E5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2C95EA]"
             >
-              Instagram: @nextroia
+              Taplink
+            </a>
+            <CopyEmailButton email="nextroia@outlook.com" />
+          </div>
+        </div>
+      </section>
+
+      <footer className="mx-auto w-full max-w-6xl px-4 pb-14 pt-8 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/10 bg-[#22262C] p-6 sm:flex-row sm:items-center sm:p-8">
+          <Image
+            src="/images/nextroia-logo.png"
+            alt="Logo da Nextroia"
+            width={176}
+            height={48}
+            className="h-10 w-auto object-contain"
+          />
+          <p className="text-sm text-[#9AA4B2]">Nextroia - Serviços de TI, redes, hardware e soluções digitais.</p>
+          <div className="flex items-center gap-2">
+            <a
+              href="mailto:nextroia@outlook.com"
+              className="inline-flex items-center rounded-lg border border-[#1E88E5] bg-[#1E88E5]/15 px-4 py-2 text-sm font-medium text-[#F2F4F7] transition hover:border-[#3B9DF2] hover:bg-[#3B9DF2]/20"
+            >
+              nextroia@outlook.com
             </a>
             <a
-              href="https://www.youtube.com/@herndz_exe/videos"
+              href={instagramUrl}
               target="_blank"
-              rel="noreferrer"
-              className="rounded-lg border border-slate-700 bg-slate-900/60 px-4 py-2 transition-all duration-300 hover:scale-105 hover:border-blue-400/60 hover:text-blue-300"
+              rel="noopener noreferrer"
+              aria-label="Instagram da Nextroia"
+              className="inline-flex items-center justify-center rounded-lg border border-white/15 bg-[#181A1D] p-2 text-[#F2F4F7] transition hover:border-[#1E88E5]"
             >
-              Canal do YouTube
+              <Instagram className="h-4 w-4" />
+            </a>
+            <a
+              href={taplinkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Taplink da Nextroia"
+              className="inline-flex items-center rounded-lg bg-[#1E88E5] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#2C95EA]"
+            >
+              Taplink
             </a>
           </div>
         </div>
       </footer>
-
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
-        <a
-          href="mailto:nextroia@outlook.com"
-          aria-label="Enviar e-mail para NEXTROIA"
-          className="group inline-flex h-12 w-12 items-center justify-center rounded-full border border-blue-300/40 bg-blue-500/80 text-slate-950 shadow-lg shadow-blue-500/40 transition-all duration-300 hover:scale-110"
-        >
-          <Mail className="h-5 w-5 transition-transform duration-300 group-hover:rotate-6" />
-        </a>
-        <a
-          href="https://instagram.com/nextroia"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Abrir Instagram da NEXTROIA"
-          className="group inline-flex h-12 w-12 items-center justify-center rounded-full border border-emerald-300/40 bg-emerald-500/80 text-slate-950 shadow-lg shadow-emerald-500/40 transition-all duration-300 hover:scale-110"
-        >
-          <Instagram className="h-5 w-5 transition-transform duration-300 group-hover:rotate-6" />
-        </a>
-      </div>
     </main>
   );
 }

@@ -48,10 +48,10 @@ export default function OpengraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: 18, zIndex: 1, maxWidth: 980 }}>
           <div style={{ fontSize: 64, lineHeight: 1.05, fontWeight: 800 }}>
-            Solucoes Avancadas em Tecnologia e Infraestrutura
+            Soluções Avançadas em Tecnologia e Infraestrutura
           </div>
           <div style={{ fontSize: 30, color: "#cbd5e1", lineHeight: 1.3 }}>
-            Suporte tecnico, redes, automacao de processos e desenvolvimento para elevar estabilidade e eficiencia.
+            Suporte técnico, redes, automação de processos e desenvolvimento para elevar estabilidade e eficiência.
           </div>
         </div>
 
@@ -66,7 +66,7 @@ export default function OpengraphImage() {
               color: "#7dd3fc",
             }}
           >
-            Infraestrutura | Automacao | APIs
+            Infraestrutura | Automação | APIs
           </div>
         </div>
       </div>

@@ -1,26 +1,46 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Montserrat } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-body",
+  weight: ["400", "500"],
+  display: "swap",
+  fallback: ["Segoe UI", "Helvetica", "Arial", "sans-serif"],
+});
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-heading",
+  weight: ["600", "700"],
+  display: "swap",
+  fallback: ["Segoe UI", "Helvetica", "Arial", "sans-serif"],
+});
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "NEXTROIA | Solucoes em Tecnologia e Infraestrutura",
+    default: "NEXTROIA | Suporte, Infraestrutura, Sites e Soluções em TI",
     template: "%s | NEXTROIA",
   },
   description:
-    "Infraestrutura, suporte tecnico e automacao de processos para negocios e profissionais com foco em estabilidade e eficiencia.",
+    "Nextroia: suporte técnico, redes, sites estáticos e soluções em TI para empresas e escritórios em Minas Gerais e atendimento remoto no Brasil.",
   applicationName: "NEXTROIA",
   keywords: [
+    "ti para empresas",
+    "soluções de ti para escritórios",
     "infraestrutura de redes",
-    "suporte tecnico",
-    "automacao de processos",
+    "suporte técnico empresarial",
+    "suporte técnico",
+    "sites estáticos",
+    "integracao de APIs",
+    "automação de processos",
+    "manutenção de computadores",
+    "serviços de ti minas gerais",
+    "automação de processos",
     "n8n",
-    "desenvolvimento de APIs",
-    "manutencao de computadores",
+    "manutenção de computadores",
     "NEXTROIA",
   ],
   authors: [{ name: "NEXTROIA" }],
@@ -45,30 +65,41 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: "/",
     siteName: "NEXTROIA",
-    title: "NEXTROIA | Solucoes Avancadas em Tecnologia e Infraestrutura",
+    title: "NEXTROIA | Suporte, Infraestrutura, Sites e Soluções em TI",
     description:
-      "Do suporte tecnico especializado a automacao de processos para otimizar operacoes B2C e B2B.",
+      "Suporte técnico, infraestrutura, sites estáticos e automações para empresas e escritórios em Minas Gerais e no Brasil.",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "NEXTROIA - Solucoes Avancadas em Tecnologia e Infraestrutura",
+        alt: "NEXTROIA - Soluções Avançadas em Tecnologia e Infraestrutura",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NEXTROIA | Solucoes Avancadas em Tecnologia e Infraestrutura",
+    title: "NEXTROIA | Suporte, Infraestrutura, Sites e Soluções em TI",
     description:
-      "Infraestrutura, suporte tecnico e automacao para elevar a eficiencia e a confiabilidade do seu negocio.",
-    creator: "@nextroia",
+      "Infraestrutura, suporte técnico, sites e automações para operações mais estáveis e eficientes.",
     images: ["/opengraph-image"],
   },
   icons: {
-    icon: "/icon.svg",
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
+    icon: [
+      { url: "/images/favicon_io/favicon.ico" },
+      {
+        url: "/images/favicon_io/favicon-32x32.png",
+        sizes: "32x32",
+        type: "image/png",
+      },
+      {
+        url: "/images/favicon_io/favicon-16x16.png",
+        sizes: "16x16",
+        type: "image/png",
+      },
+    ],
+    shortcut: "/images/favicon_io/favicon.ico",
+    apple: "/images/favicon_io/apple-touch-icon.png",
   },
   category: "technology",
 };
@@ -80,7 +111,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body className={inter.className}>{children}</body>
+      <body className={`${inter.variable} ${montserrat.variable} antialiased`}>{children}</body>
     </html>
   );
 }
