@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Montserrat } from "next/font/google";
+import { siteConfig } from "@/src/config/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -9,6 +10,7 @@ const inter = Inter({
   display: "swap",
   fallback: ["Segoe UI", "Helvetica", "Arial", "sans-serif"],
 });
+
 const montserrat = Montserrat({
   subsets: ["latin"],
   variable: "--font-heading",
@@ -16,36 +18,31 @@ const montserrat = Montserrat({
   display: "swap",
   fallback: ["Segoe UI", "Helvetica", "Arial", "sans-serif"],
 });
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: "NEXTROIA | Suporte, Infraestrutura, Sites e Soluções em TI",
-    template: "%s | NEXTROIA",
+    default: siteConfig.title,
+    template: "%s | Nextroia",
   },
-  description:
-    "Nextroia: suporte técnico, redes, sites estáticos e soluções em TI para empresas e escritórios em Minas Gerais e atendimento remoto no Brasil.",
-  applicationName: "NEXTROIA",
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
   keywords: [
-    "ti para empresas",
-    "soluções de ti para escritórios",
-    "infraestrutura de redes",
-    "suporte técnico empresarial",
+    "TI para empresas",
     "suporte técnico",
-    "sites estáticos",
-    "integracao de APIs",
-    "automação de processos",
+    "infraestrutura de redes",
+    "cabeamento estruturado",
     "manutenção de computadores",
-    "serviços de ti minas gerais",
+    "upgrade de hardware",
+    "sites institucionais",
     "automação de processos",
+    "integração de APIs",
     "n8n",
-    "manutenção de computadores",
-    "NEXTROIA",
+    "Nextroia",
   ],
-  authors: [{ name: "NEXTROIA" }],
-  creator: "NEXTROIA",
-  publisher: "NEXTROIA",
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
   alternates: {
     canonical: "/",
   },
@@ -62,28 +59,27 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "pt_BR",
+    locale: siteConfig.locale,
     url: "/",
-    siteName: "NEXTROIA",
-    title: "NEXTROIA | Suporte, Infraestrutura, Sites e Soluções em TI",
-    description:
-      "Suporte técnico, infraestrutura, sites estáticos e automações para empresas e escritórios em Minas Gerais e no Brasil.",
+    siteName: siteConfig.name,
+    title: siteConfig.title,
+    description: siteConfig.description,
     images: [
       {
-        url: "/opengraph-image",
+        url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: "NEXTROIA - Soluções Avançadas em Tecnologia e Infraestrutura",
+        alt: "Nextroia — Infraestrutura de TI, redes, hardware e soluções digitais",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NEXTROIA | Suporte, Infraestrutura, Sites e Soluções em TI",
-    description:
-      "Infraestrutura, suporte técnico, sites e automações para operações mais estáveis e eficientes.",
-    images: ["/opengraph-image"],
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: [siteConfig.ogImage],
   },
+  manifest: "/images/favicon_io/site.webmanifest",
   icons: {
     icon: [
       { url: "/images/favicon_io/favicon.ico" },
@@ -99,7 +95,13 @@ export const metadata: Metadata = {
       },
     ],
     shortcut: "/images/favicon_io/favicon.ico",
-    apple: "/images/favicon_io/apple-touch-icon.png",
+    apple: [
+      {
+        url: "/images/favicon_io/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
   },
   category: "technology",
 };

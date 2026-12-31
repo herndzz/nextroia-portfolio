@@ -1,29 +1,32 @@
 import type { MetadataRoute } from "next";
-import { services } from "./lib/services";
+import { siteConfig } from "@/src/config/site";
+import { services } from "@/src/data/services";
+
+export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const lastModified = new Date();
 
   const staticPages: MetadataRoute.Sitemap = [
     {
-      url: siteUrl,
-      lastModified: new Date(),
+      url: siteConfig.url,
+      lastModified,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: `${siteUrl}/servicos`,
-      lastModified: new Date(),
+      url: `${siteConfig.url}/servicos`,
+      lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
     },
   ];
 
   const servicePages: MetadataRoute.Sitemap = services.map((service) => ({
-    url: `${siteUrl}/servicos/${service.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: 0.85,
+    url: `${siteConfig.url}/servicos/${service.slug}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.8,
   }));
 
   return [...staticPages, ...servicePages];
