@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 :root {
+  --font-body: "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-heading: "Montserrat", "Segoe UI", Helvetica, Arial, sans-serif;
   --color-bg: #181a1d;
   --color-surface: #22262c;
   --color-accent: #1e88e5;
