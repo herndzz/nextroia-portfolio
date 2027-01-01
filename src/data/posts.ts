@@ -190,3 +190,13 @@ export const posts: PostItem[] = [
     },
   },
 ];
+
+const HOME_POST_IDS = [
+  "caso-asus-zenbook-alcool",
+  "pc-lento-upgrade-vs-maquina-nova",
+  "internet-instavel-escritorio-wifi-rack",
+] as const;
+
+export const homePosts: PostItem[] = HOME_POST_IDS.map((id) =>
+  posts.find((post) => post.id === id)
+).filter((post): post is PostItem => Boolean(post));

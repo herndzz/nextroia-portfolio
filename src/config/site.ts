@@ -1,3 +1,5 @@
+export const CONTACT_EMAIL = "nextroia@outlook.com";
+
 export const siteConfig = {
   name: "Nextroia",
   legalName: "NEXTROIA",
@@ -6,12 +8,12 @@ export const siteConfig = {
   locale: "pt_BR",
   title: "Nextroia | Serviços de TI, Redes, Hardware e Soluções Digitais",
   description:
-    "Serviços de TI, suporte técnico, manutenção de hardware, infraestrutura de redes, sites institucionais e automações para empresas e escritórios, com atendimento simples também para clientes finais.",
+    "Suporte técnico, upgrades de hardware, redes estáveis, sites enxutos e automações sob demanda — para empresas, escritórios e uso pessoal.",
   ogImage: "/images/og-nextroia.jpg",
   logo: "/images/nextroia-logo.png",
   contact: {
-    email: "nextroia@outlook.com",
-    mailto: "mailto:nextroia@outlook.com",
+    email: CONTACT_EMAIL,
+    mailto: `mailto:${CONTACT_EMAIL}`,
   },
   links: {
     github: "https://github.com/herndzz",
@@ -22,11 +24,9 @@ export const siteConfig = {
   },
   navItems: [
     { label: "Serviços", href: "#servicos" },
-    { label: "Projetos", href: "#projetos" },
-    { label: "Conteúdos", href: "#conteudos" },
-    { label: "Dicas", href: "#dicas" },
+    { label: "Casos", href: "#conteudos" },
     { label: "Curso", href: "#curso" },
-    { label: "Sobre", href: "#sobre" },
-    { label: "Contato", href: "#contato" },
+    { label: "Sobre", href: "/sobre" },
   ],
+  contactNavItem: { label: "Contato", href: "#contato" },
 } as const;

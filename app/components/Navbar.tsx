@@ -27,7 +27,7 @@ export default function Navbar({ isSubpage = false }: NavbarProps) {
   }, [menuOpen]);
 
   const homeHref = isSubpage ? "/" : "#top";
-  const resolveHref = (hash: string) => (isSubpage ? `/${hash}` : hash);
+  const resolveHref = (href: string) => (isSubpage && href.startsWith("#") ? `/${href}` : href);
 
   return (
     <>
@@ -47,30 +47,39 @@ export default function Navbar({ isSubpage = false }: NavbarProps) {
             href={homeHref}
             aria-label={`${siteConfig.name} — voltar ao início`}
             onClick={() => setMenuOpen(false)}
-            className="inline-flex h-10 w-[136px] shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-[#262626] px-2 transition hover:border-[#1E88E5]/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E88E5]"
+            className="inline-flex shrink-0 items-center transition opacity-95 hover:opacity-100 focus:outline-none focus-visible:rounded focus-visible:ring-2 focus-visible:ring-[#1E88E5]"
           >
             <Image
               src={siteConfig.logo}
               alt="Logo da Nextroia"
               width={150}
-              height={150}
-              className="h-auto w-full object-contain"
+              height={46}
+              className="h-8 w-auto object-contain sm:h-9"
               priority
             />
           </Link>
 
-          <ul className="hidden items-center gap-6 text-sm font-medium text-[#9AA4B2] md:flex">
-            {siteConfig.navItems.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={resolveHref(item.href)}
-                  className="transition hover:text-[#F2F4F7] focus:outline-none focus-visible:rounded focus-visible:text-[#F2F4F7] focus-visible:ring-2 focus-visible:ring-[#1E88E5]"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="hidden items-center gap-6 md:flex">
+            <ul className="flex items-center gap-6 text-sm font-medium text-[#9AA4B2]">
+              {siteConfig.navItems.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={resolveHref(item.href)}
+                    className="transition hover:text-[#F2F4F7] focus:outline-none focus-visible:rounded focus-visible:text-[#F2F4F7] focus-visible:ring-2 focus-visible:ring-[#1E88E5]"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <Link
+              href={resolveHref(siteConfig.contactNavItem.href)}
+              className="inline-flex items-center rounded-lg bg-[#1E88E5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#3B9DF2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B9DF2]"
+            >
+              {siteConfig.contactNavItem.label}
+            </Link>
+          </div>
 
           <button
             type="button"
@@ -98,6 +107,15 @@ export default function Navbar({ isSubpage = false }: NavbarProps) {
                   </Link>
                 </li>
               ))}
+              <li className="pt-2">
+                <Link
+                  href={resolveHref(siteConfig.contactNavItem.href)}
+                  onClick={() => setMenuOpen(false)}
+                  className="block rounded-lg bg-[#1E88E5] px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-[#3B9DF2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B9DF2]"
+                >
+                  {siteConfig.contactNavItem.label}
+                </Link>
+              </li>
             </ul>
           </div>
         ) : null}
