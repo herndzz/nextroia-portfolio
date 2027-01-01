@@ -1,4 +1,4 @@
-export const CONTACT_EMAIL = "nextroia@outlook.com";
+export const CONTACT_EMAIL = "contato@nextroia.com.br";
 
 export const siteConfig = {
   name: "Nextroia",
