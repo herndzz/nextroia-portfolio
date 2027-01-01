@@ -8,31 +8,33 @@ import {
   ExternalLink,
   Github,
   GraduationCap,
-  Instagram,
   Mail,
-  Workflow,
+  Network,
 } from "lucide-react";
 import { CONTACT_EMAIL, siteConfig } from "@/src/config/site";
+import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 
 export const metadata: Metadata = {
-  title: "Sobre",
+  title: {
+    absolute: "Hernandes Vinícius — Sobre & Trajetória Técnica | Nextroia",
+  },
   description:
-    "Trajetória técnica, experiência, formação acadêmica, certificados e projetos no GitHub de Hernandes Vinícius — fundador da Nextroia.",
+    "Trajetória profissional em Suporte N2, Infraestrutura de Redes, formação em Sistemas de Informação, certificados e projetos no GitHub.",
   alternates: {
     canonical: "/sobre",
   },
   openGraph: {
-    title: "Sobre | Nextroia",
+    title: "Hernandes Vinícius — Sobre & Trajetória Técnica | Nextroia",
     description:
-      "Trajetória técnica, experiência, formação acadêmica, certificados e projetos no GitHub de Hernandes Vinícius — fundador da Nextroia.",
+      "Trajetória profissional em Suporte N2, Infraestrutura de Redes, formação em Sistemas de Informação, certificados e projetos no GitHub.",
     url: "/sobre",
     images: [
       {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: "Nextroia — Trajetória técnica, certificados e projetos",
+        alt: "Hernandes Vinícius — Trajetória Técnica | Nextroia",
       },
     ],
   },
@@ -45,7 +47,7 @@ const experienceItems = [
   },
   {
     period: "2022 – Atual",
-    role: "Técnico em Informática e Fundador da Nextroia (suporte, hardware, redes, sites/soluções de TI e automação).",
+    role: "Técnico em Informática e criador da Nextroia (suporte, hardware, redes, sites/soluções de TI e automação).",
   },
   {
     period: "2025 (abr–jul)",
@@ -85,37 +87,73 @@ const techStacks = [
   "MikroTik",
 ];
 
+const practiceAreas = [
+  {
+    title: "Infraestrutura, Redes & Troubleshooting",
+    description:
+      "Linux, MikroTik, cabeamento estruturado, organização de ambientes e diagnóstico avançado para manter operações estáveis.",
+    Icon: Network,
+  },
+  {
+    title: "Desenvolvimento & Automação",
+    description:
+      "APIs, sites em Next.js/React, PostgreSQL, Docker e fluxos no n8n para integrar ferramentas e reduzir tarefas manuais.",
+    Icon: Code2,
+  },
+];
+
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-[#181A1D] text-[#F2F4F7]">
       <Navbar isSubpage />
 
-      <main id="conteudo-principal" className="mx-auto w-full max-w-6xl px-4 pb-16 pt-12 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm text-[#9AA4B2] transition hover:text-[#F2F4F7] focus:outline-none focus-visible:rounded focus-visible:ring-2 focus-visible:ring-[#1E88E5]"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Voltar para a página inicial
-        </Link>
-
-        <header className="mt-5 max-w-3xl">
+      <main
+        id="conteudo-principal"
+        className="mx-auto w-full max-w-6xl px-4 pb-16 pt-12 sm:px-6 lg:px-8 lg:pt-16"
+      >
+        {/* 1. Cabeçalho de Perfil */}
+        <section aria-label="Perfil profissional" className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-widest text-[#3B9DF2]">
-            Trajetória
+            Trajetória Técnica
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#F2F4F7] sm:text-4xl">
-            Trajetória técnica, certificados e projetos
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#F2F4F7] sm:text-4xl lg:text-[2.75rem]">
+            Hernandes Vinícius
           </h1>
-          <p className="mt-4 text-sm leading-relaxed text-[#9AA4B2] sm:text-base">
-            A Nextroia é conduzida por Hernandes Vinícius — profissional de Suporte Técnico N2 e
-            Infraestrutura de Redes, Técnico em Informática e graduando em Sistemas de Informação
-            (UEMG). Abaixo estão o histórico profissional, a formação acadêmica, os certificados e as
-            tecnologias usadas em projetos sob demanda.
+          <p className="mt-3 text-base font-medium leading-relaxed text-[#F2F4F7]/90 sm:text-lg">
+            Especialista em Suporte Técnico N2 e Infraestrutura de Redes · Graduando em Sistemas de
+            Informação (UEMG).
           </p>
-        </header>
+          <p className="mt-4 text-sm leading-relaxed text-[#9AA4B2] sm:text-base">
+            Atuo profissionalmente com suporte técnico N2 e infraestrutura de redes, unindo
+            diagnóstico prático e documentação clara. Mantendo a Nextroia como projeto autoral e
+            laboratório prático, aplico infraestrutura, automação, desenvolvimento web e ensino em
+            problemas reais.
+          </p>
 
-        {/* Experiência, Formação e Certificados */}
-        <section aria-label="Currículo e formação" className="mt-10 grid gap-5 lg:grid-cols-3">
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href={siteConfig.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#1E88E5] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#3B9DF2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B9DF2]"
+            >
+              <Github className="h-4 w-4" aria-hidden="true" />
+              GitHub
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#22262C] px-5 py-2.5 text-sm font-medium text-[#F2F4F7] transition hover:border-[#1E88E5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E88E5]"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              {CONTACT_EMAIL}
+            </a>
+          </div>
+        </section>
+
+        {/* 2. Trajetória (3 colunas) */}
+        <section aria-label="Trajetória profissional e acadêmica" className="mt-14 grid gap-5 lg:grid-cols-3">
           <article className="rounded-2xl border border-white/10 bg-[#22262C] p-6">
             <div className="flex items-center gap-2.5">
               <Briefcase className="h-5 w-5 text-[#1E88E5]" aria-hidden="true" />
@@ -165,102 +203,68 @@ export default function AboutPage() {
           </article>
         </section>
 
-        {/* Sites, Automações & GitHub */}
-        <section id="projetos" className="mt-10 rounded-2xl border border-white/10 bg-[#22262C] p-6 sm:p-8 lg:p-10">
+        {/* 3. Stack & Áreas de Atuação Técnica */}
+        <section
+          aria-labelledby="stack-titulo"
+          className="mt-10 rounded-2xl border border-white/10 bg-[#22262C] p-6 sm:p-8 lg:p-10"
+        >
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#3B9DF2]">
-              Portfólio &amp; Desenvolvimento
+              Stack &amp; Atuação
             </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F2F4F7] sm:text-3xl">
-              Sites, Automações &amp; GitHub
+            <h2
+              id="stack-titulo"
+              className="mt-2 text-2xl font-bold tracking-tight text-[#F2F4F7] sm:text-3xl"
+            >
+              Stack &amp; Áreas de Atuação Técnica
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#9AA4B2] sm:text-base">
-              Prioridade em sites institucionais rápidos e soluções em TI sob demanda, seguidos por
-              automações de processos e integrações com APIs para reduzir trabalho manual.
-            </p>
           </div>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <article className="rounded-xl border border-white/10 bg-[#181A1D] p-5">
-              <div className="flex items-center gap-3">
-                <Code2 className="h-5 w-5 text-[#1E88E5]" aria-hidden="true" />
-                <h3 className="text-base font-semibold text-[#F2F4F7]">
-                  Sites institucionais e soluções sob demanda
-                </h3>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-[#9AA4B2]">
-                Páginas enxutas, responsivas e fáceis de manter para organizar serviços, portfólio e
-                contato direto — sem dependência exclusiva de redes sociais.
-              </p>
-            </article>
-
-            <article className="rounded-xl border border-white/10 bg-[#181A1D] p-5">
-              <div className="flex items-center gap-3">
-                <Workflow className="h-5 w-5 text-[#1E88E5]" aria-hidden="true" />
-                <h3 className="text-base font-semibold text-[#F2F4F7]">
-                  Automações e integrações com APIs
-                </h3>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-[#9AA4B2]">
-                Fluxos automatizados, integração entre ferramentas e scripts práticos para rotinas de
-                escritório e infraestrutura.
-              </p>
-            </article>
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-2" aria-label="Tecnologias utilizadas quando pertinente">
+          <ul
+            aria-label="Principais tecnologias e ferramentas"
+            className="mt-6 flex flex-wrap gap-2"
+          >
             {techStacks.map((stack) => (
-              <span
+              <li
                 key={stack}
-                className="rounded-full border border-white/10 bg-[#181A1D] px-3 py-1 text-xs font-medium text-[#9AA4B2]"
+                className="rounded-full border border-white/10 bg-[#181A1D] px-3.5 py-1.5 text-xs font-medium text-[#F2F4F7]"
               >
                 {stack}
-              </span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-7 grid gap-5 md:grid-cols-2">
+            {practiceAreas.map(({ title, description, Icon }) => (
+              <article
+                key={title}
+                className="rounded-xl border border-white/10 bg-[#181A1D] p-5"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#1E88E5]/25 bg-[#1E88E5]/10">
+                    <Icon className="h-4 w-4 text-[#1E88E5]" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-base font-semibold text-[#F2F4F7]">{title}</h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-[#9AA4B2]">{description}</p>
+              </article>
             ))}
           </div>
-
-          <div className="mt-7">
-            <a
-              href={siteConfig.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#1E88E5] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#3B9DF2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B9DF2]"
-            >
-              <Github className="h-4 w-4" aria-hidden="true" />
-              Ver projetos no GitHub
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </div>
         </section>
 
-        {/* CTA discreto */}
-        <section className="mt-10 rounded-2xl border border-white/10 bg-[#22262C] p-6 sm:p-8">
-          <h2 className="text-xl font-semibold text-[#F2F4F7]">
-            Quer conversar sobre suporte, projetos ou oportunidades?
-          </h2>
-          <p className="mt-2 text-sm text-[#9AA4B2]">
-            Fale diretamente por e-mail ou pelo Direct do Instagram.
-          </p>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#1E88E5] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#3B9DF2]"
-            >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              {CONTACT_EMAIL}
-            </a>
-            <a
-              href={siteConfig.links.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#181A1D] px-4 py-2.5 text-sm font-medium text-[#F2F4F7] transition hover:border-[#1E88E5] hover:text-[#3B9DF2]"
-            >
-              <Instagram className="h-4 w-4" aria-hidden="true" />
-              Direct no {siteConfig.links.instagramHandle}
-            </a>
-          </div>
-        </section>
+        {/* 4. Retorno */}
+        <div className="mt-10">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#9AA4B2] transition hover:text-[#F2F4F7] focus:outline-none focus-visible:rounded focus-visible:ring-2 focus-visible:ring-[#1E88E5]"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Voltar para a página inicial da Nextroia
+          </Link>
+        </div>
       </main>
+
+      <Footer isSubpage />
     </div>
   );
 }
